@@ -1,12 +1,31 @@
-﻿Windows kurulumu
+Kargo Takip Sistemi - Kurulum
 
-1. Visual Studio 2022 veya Build Tools 2022 kurulumunda C++ ile masaüstü geliştirme bileşenini seçin.
-2. ZIP dosyasını ayıklayın. README.txt dosyasının bulunduğu klasörü açıp adres çubuğundaki yolu kopyalayın.
-3. Başlat menüsünden Developer Command Prompt for VS 2022 penceresini açın.
-4. Aşağıdaki komutta KLASOR_YOLU yerine kopyaladığınız yolu yazarak Enter tuşuna basın.
-   cd /d "KLASOR_YOLU"
-5. Türkçe karakterlerin görüntülenmesi için şu komutu çalıştırın.
-   chcp 65001
-6. Programı şu komutla derleyin.
-   cl /nologo /std:c++17 /EHsc /utf-8 src\main.cpp /Fe:kargo.exe
-7. Programı başlatmak için kargo.exe yazıp Enter tuşuna basın.
+Gereksinimler
+- C++17 destekleyen bir derleyici (GCC, Clang veya Visual Studio 2019+)
+- CMake 3.20 veya üzeri
+
+1. Projeyi indirme
+git clone https://github.com/ozansurmeli/Kargo-Takip-Sistemi.git
+cd Kargo-Takip-Sistemi
+
+2. Derleme
+cmake -S . -B build
+cmake --build build
+
+3. Çalıştırma
+Linux / macOS:            ./build/kargo
+Windows (Visual Studio):  build\Debug\kargo.exe
+Windows (MinGW):          build\kargo.exe
+
+Windows'ta Türkçe karakterler bozuk görünürse programı açmadan
+önce aynı terminalde şu komutu çalıştırın:
+chcp 65001
+
+4. Testleri çalıştırma
+ctest --test-dir build -C Debug --output-on-failure
+
+Elle izlenecek senaryolar TEST.txt dosyasındadır.
+
+CMake kullanmadan derleme (GCC)
+g++ -std=c++17 src/main.cpp -o kargo
+g++ -std=c++17 tests/testler.cpp -o testler
