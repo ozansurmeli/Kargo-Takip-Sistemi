@@ -41,3 +41,13 @@ cmake --build build
 ## Sınırlar
 - Kayıtlar yalnızca program açıkken tutulur.
 - Ağırlık 1-1000 kg arasında tam sayı olmalıdır.
+
+## Testler
+
+Otomatik testler `tests/testler.cpp` dosyasındadır:
+
+```
+ctest --test-dir build -C Debug --output-on-failure
+```
+
+Elle izlenecek senaryolar `TEST.txt` dosyasındadır.
