@@ -1,6 +1,9 @@
-#include "kargo.hpp"
+#include "gonderi.hpp"
 #include <iostream>
+#include <map>
 #include <sstream>
+#include <stdexcept>
+#include <string>
 
 using namespace kargo;
 
@@ -12,12 +15,14 @@ std::string oku(const char* soru) {
 }
 
 int sayi(const char* soru, int alt, int ust) {
-    std::istringstream girdi(oku(soru));
-    int deger;
-    char fazla;
-    if (!(girdi >> deger) || (girdi >> fazla) || deger < alt || deger > ust)
-        throw std::invalid_argument("Geçerli aralıkta bir tam sayı girin.");
-    return deger;
+    while (true) {
+        std::istringstream girdi(oku(soru));
+        int deger;
+        char fazla;
+        if ((girdi >> deger) && !(girdi >> fazla) && deger >= alt && deger <= ust)
+            return deger;
+        std::cout << "Geçerli aralıkta bir tam sayı girin.\n";
+    }
 }
 
 Gonderi yeniGonderi(int no) {
@@ -25,14 +30,10 @@ Gonderi yeniGonderi(int no) {
     builder.gonderici(oku("Gönderici:")).alici(oku("Alıcı:")).adres(oku("Teslimat adresi:"));
     auto icerik = oku("Paket içeriği:");
     builder.paket(icerik, sayi("Ağırlık (1-1000 kg):", 1, 1000));
-    std::unique_ptr<Tarife> tarife;
-    if (sayi("1 Standart | 2 Ekspres:", 1, 2) == 1) tarife = std::make_unique<Standart>();
-    else tarife = std::make_unique<Ekspres>();
-    if (sayi("Sigorta? 1 Evet | 0 Hayır:", 0, 1))
-        tarife = std::make_unique<Sigorta>(std::move(tarife));
-    if (sayi("Hediye paketi? 1 Evet | 0 Hayır:", 0, 1))
-        tarife = std::make_unique<HediyePaketi>(std::move(tarife));
-    return builder.olustur(no, *tarife);
+    bool ekspres = sayi("1 Standart | 2 Ekspres:", 1, 2) == 2;
+    bool sigorta = sayi("Sigorta? 1 Evet | 0 Hayır:", 0, 1) == 1;
+    bool hediye = sayi("Hediye paketi? 1 Evet | 0 Hayır:", 0, 1) == 1;
+    return builder.olustur(no, *ucretOlustur(ekspres, sigorta, hediye));
 }
 
 int main() {
