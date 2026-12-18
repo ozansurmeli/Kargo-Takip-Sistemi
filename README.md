@@ -13,12 +13,13 @@ senaryoda uygulamayı hedefler.
 - Takip numarasıyla sorgulama ve bildirim geçmişi
 
 ## Tasarım Kalıpları
-| Kalıp | Sınıflar | Kullanım nedeni |
-|---|---|---|
-| Builder | `GonderiBuilder` | Zorunlu alanları doğrulayarak gönderi kurmak |
-| Strategy | `Standart`, `Ekspres` | Ücret hesabını çalışma zamanında seçmek |
-| Decorator | `Sigorta`, `HediyePaketi` | Ek hizmetleri ücrete eklemek |
-| Observer | `TakipEkrani`, `BildirimKaydi` | Durum değişikliklerini bildirmek |
+| Kalıp | Dosya | Sınıflar | Kullanım nedeni |
+|---|---|---|---|
+| Builder | `gonderi.hpp` | `GonderiBuilder` | Zorunlu alanları doğrulamak |
+| Strategy | `ucret.hpp` | `Standart`, `Ekspres` | Ücret hesabını çalışma zamanında seçmek |
+| Decorator | `ucret.hpp` | `Sigorta`, `HediyePaketi` | Ek hizmetleri ücrete eklemek |
+| Observer | `gozlemci.hpp` | `TakipEkrani`, `BildirimKaydi` | Durum değişikliklerini bildirmek |
+| State | `durum.hpp` | `Hazirlandi`, `Yolda`, `Dagitimda`, `TeslimEdildi` | Durum geçişlerini yönetmek |
 
 ## Akış
 ```mermaid
