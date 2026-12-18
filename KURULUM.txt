@@ -8,6 +8,11 @@ Gereksinimler
 git clone https://github.com/ozansurmeli/Kargo-Takip-Sistemi.git
 cd Kargo-Takip-Sistemi
 
+! Git yüklü değilse: GitHub sayfasında Code > Download ZIP ile indirip
+klasöre çıkarın. Ardından terminalde CMakeLists.txt dosyasının
+bulunduğu klasöre geçin:
+cd "klasörün yolu"
+
 2. Derleme
 cmake -S . -B build
 cmake --build build
