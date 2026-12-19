@@ -1,4 +1,5 @@
 #include "../src/gonderi.hpp"
+#include "../src/teslimat.hpp"
 #include <iostream>
 
 using namespace kargo;
