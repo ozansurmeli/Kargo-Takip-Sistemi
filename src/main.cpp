@@ -34,8 +34,9 @@ Gonderi yeniGonderi(int no) {
 
     StandartFabrikasi standart;
     EkspresFabrikasi ekspres;
-    const TeslimatFabrikasi* fabrikalar[] = {&standart, &ekspres};
-    const auto& fabrika = *fabrikalar[sayi("1 Standart | 2 Ekspres:", 1, 2) - 1];
+    AyniGunFabrikasi ayniGun;
+    const TeslimatFabrikasi* fabrikalar[] = {&standart, &ekspres, &ayniGun};
+    const auto& fabrika = *fabrikalar[sayi("1 Standart | 2 Ekspres | 3 Aynı gün:", 1, 3) - 1];
 
     bool sigorta = sayi("Sigorta? 1 Evet | 0 Hayır:", 0, 1) == 1;
     bool hediye = sayi("Hediye paketi? 1 Evet | 0 Hayır:", 0, 1) == 1;
