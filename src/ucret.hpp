@@ -50,15 +50,4 @@ struct HediyePaketi : EkHizmet {
     int tutar(int kg) const override { return temel->tutar(kg) + 15; }
 };
 
-inline std::unique_ptr<Ucret> ucretOlustur(bool ekspres, bool sigorta, bool hediye) {
-    std::unique_ptr<TeslimatStratejisi> strateji;
-    if (ekspres) strateji = std::make_unique<Ekspres>();
-    else strateji = std::make_unique<Standart>();
-
-    std::unique_ptr<Ucret> ucret = std::make_unique<TeslimatUcreti>(std::move(strateji));
-    if (sigorta) ucret = std::make_unique<Sigorta>(std::move(ucret));
-    if (hediye) ucret = std::make_unique<HediyePaketi>(std::move(ucret));
-    return ucret;
-}
-
 }
