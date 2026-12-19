@@ -8,7 +8,7 @@ numarasıyla izlemek. Proje, tasarım kalıplarını gerçek bir
 senaryoda uygulamayı hedefler.
 
 ## Özellikler
-- Standart ve ekspres teslimat
+- Standart, ekspres ve aynı gün teslimat
 - İsteğe bağlı sigorta ve hediye paketi
 - Takip numarasıyla sorgulama ve bildirim geçmişi
 
@@ -16,10 +16,11 @@ senaryoda uygulamayı hedefler.
 | Kalıp | Dosya | Sınıflar | Kullanım nedeni |
 |---|---|---|---|
 | Builder | `gonderi.hpp` | `GonderiBuilder` | Zorunlu alanları doğrulamak |
-| Strategy | `ucret.hpp` | `Standart`, `Ekspres` | Ücret hesabını çalışma zamanında seçmek |
+| Strategy  | `ucret.hpp`    | `Standart`, `Ekspres`, `AyniGun`                   | Ücret hesabını çalışma zamanında seçmek |
 | Decorator | `ucret.hpp` | `Sigorta`, `HediyePaketi` | Ek hizmetleri ücrete eklemek |
 | Observer | `gozlemci.hpp` | `TakipEkrani`, `BildirimKaydi` | Durum değişikliklerini bildirmek |
 | State | `durum.hpp` | `Hazirlandi`, `Yolda`, `Dagitimda`, `TeslimEdildi` | Durum geçişlerini yönetmek |
+| Factory Method | `teslimat.hpp` | `StandartFabrikasi`, `EkspresFabrikasi`, `AyniGunFabrikasi` | Teslimat stratejisini üretmek |
 
 ## Akış
 ```mermaid
