@@ -1,4 +1,5 @@
 #include "gonderi.hpp"
+#include "teslimat.hpp"
 #include <iostream>
 #include <map>
 #include <sstream>
@@ -30,10 +31,15 @@ Gonderi yeniGonderi(int no) {
     builder.gonderici(oku("Gönderici:")).alici(oku("Alıcı:")).adres(oku("Teslimat adresi:"));
     auto icerik = oku("Paket içeriği:");
     builder.paket(icerik, sayi("Ağırlık (1-1000 kg):", 1, 1000));
-    bool ekspres = sayi("1 Standart | 2 Ekspres:", 1, 2) == 2;
+
+    StandartFabrikasi standart;
+    EkspresFabrikasi ekspres;
+    const TeslimatFabrikasi* fabrikalar[] = {&standart, &ekspres};
+    const auto& fabrika = *fabrikalar[sayi("1 Standart | 2 Ekspres:", 1, 2) - 1];
+
     bool sigorta = sayi("Sigorta? 1 Evet | 0 Hayır:", 0, 1) == 1;
     bool hediye = sayi("Hediye paketi? 1 Evet | 0 Hayır:", 0, 1) == 1;
-    return builder.olustur(no, *ucretOlustur(ekspres, sigorta, hediye));
+    return builder.olustur(no, *fabrika.ucretOlustur(sigorta, hediye));
 }
 
 int main() {
