@@ -16,6 +16,9 @@ struct Standart : TeslimatStratejisi {
 struct Ekspres : TeslimatStratejisi {
     int hesapla(int kg) const override { return 70 + 15 * kg; }
 };
+struct AyniGun : TeslimatStratejisi {
+    int hesapla(int kg) const override { return 120 + 20 * kg; }
+};
 
 // DECORATOR: ücretin üstüne ek hizmet bedeli koyar.
 struct Ucret {
