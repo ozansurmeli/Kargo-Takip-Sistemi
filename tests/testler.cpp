@@ -26,6 +26,7 @@ Gonderi ornek(const std::string& alici = "Ayse", int kg = 5) {
 int main() {
     kontrol(StandartFabrikasi().ucretOlustur(false, false)->tutar(5) == 90, "Factory: standart ucret");
     kontrol(EkspresFabrikasi().ucretOlustur(false, false)->tutar(5) == 145, "Factory: ekspres ucret");
+    kontrol(AyniGunFabrikasi().ucretOlustur(false, false)->tutar(5) == 220, "Factory: ayni gun ucret");
     kontrol(EkspresFabrikasi().ucretOlustur(true, true)->tutar(5) == 185, "Decorator: ek hizmetler");
 
     kontrol(hataVerir([] { ornek(""); }), "Builder: bos alici reddedilir");
