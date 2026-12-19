@@ -30,5 +30,10 @@ struct EkspresFabrikasi : TeslimatFabrikasi {
         return std::make_unique<Ekspres>();
     }
 };
+struct AyniGunFabrikasi : TeslimatFabrikasi {
+    std::unique_ptr<TeslimatStratejisi> stratejiUret() const override {
+        return std::make_unique<AyniGun>();
+    }
+};
 
 }
