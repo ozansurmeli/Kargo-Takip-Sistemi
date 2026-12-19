@@ -20,13 +20,13 @@ bool hataVerir(F islem) {
 Gonderi ornek(const std::string& alici = "Ayse", int kg = 5) {
     GonderiBuilder b;
     b.gonderici("Ali").alici(alici).adres("Izmir").paket("Kitap", kg);
-    return b.olustur(1001, *ucretOlustur(false, false, false));
+    return b.olustur(1001, *StandartFabrikasi().ucretOlustur(false, false));
 }
 
 int main() {
-    kontrol(ucretOlustur(false, false, false)->tutar(5) == 90, "Strategy: standart ucret");
-    kontrol(ucretOlustur(true, false, false)->tutar(5) == 145, "Strategy: ekspres ucret");
-    kontrol(ucretOlustur(true, true, true)->tutar(5) == 185, "Decorator: ek hizmetler");
+    kontrol(StandartFabrikasi().ucretOlustur(false, false)->tutar(5) == 90, "Factory: standart ucret");
+    kontrol(EkspresFabrikasi().ucretOlustur(false, false)->tutar(5) == 145, "Factory: ekspres ucret");
+    kontrol(EkspresFabrikasi().ucretOlustur(true, true)->tutar(5) == 185, "Decorator: ek hizmetler");
 
     kontrol(hataVerir([] { ornek(""); }), "Builder: bos alici reddedilir");
     kontrol(hataVerir([] { ornek("Ayse", 0); }), "Builder: gecersiz agirlik reddedilir");
