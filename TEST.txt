@@ -4,3 +4,9 @@
 2. İkinci gönderi için 2 kg, ekspres teslimat, sigorta ve hediye paketi seçin. Beklenen toplam ücret 140 TL’dir.
 3. Menüden 3 seçeneğini kullanarak 1001 numaralı gönderinin durumunu ilerletin. Ardından 2 ile aynı numarayı sorgulayın. Son durum Yolda olmalıdır. Bildirimlerde sırasıyla Hazırlandı ve Yolda görünmelidir.
 4. Yeni bir gönderide alıcı adını boş bırakın ve diğer alanları doldurun. Sistem zorunlu alan uyarısı vermeli ve takip numarası oluşturmamalıdır.
+5. 2 kg ağırlığında, aynı gün teslimatlı ve ek hizmetsiz bir gönderi oluşturun. Beklenen takip numarası 1003, toplam ücret 160 TL’dir.
+6. Menüden 4 seçeneğiyle 1001 numaralı gönderiyi iptal edin. Son durum İptal edildi olmalıdır. Bildirimlerde sırasıyla Hazırlandı, Yolda ve İptal edildi görünmelidir.
+7. Menüden 3 seçeneğiyle 1001 numaralı gönderiyi ilerletmeyi deneyin. Sistem "İptal edilen gönderi ilerletilemez." hatası vermelidir.
+8. Menüden 5 seçeneğiyle son işlemi geri alın, ardından 2 ile 1001 numarasını sorgulayın. Son durum yeniden Yolda olmalıdır. Bildirimlerin sonuna Yolda eklenmelidir.
+9. 1002 numaralı gönderiyi 3 seçeneğiyle üç kez ilerletin. Son durum Teslim edildi olmalıdır. Ardından 4 ile iptal etmeyi deneyin. Sistem "Teslim edilen gönderi iptal edilemez." hatası vermelidir.
+10. Programı kapatıp yeniden açın ve gönderi oluşturmadan 5 seçeneğini kullanın. Sistem "Geri alınacak işlem yok." hatası vermelidir.
