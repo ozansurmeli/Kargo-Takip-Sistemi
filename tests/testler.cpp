@@ -1,4 +1,5 @@
 #include "../src/gonderi.hpp"
+#include "../src/komut.hpp"
 #include "../src/teslimat.hpp"
 #include <iostream>
 
@@ -51,6 +52,28 @@ int main() {
     g.ilerlet();
     kontrol(g.durumAdi() == TeslimEdildi().ad(), "State: teslim edildi");
     kontrol(hataVerir([&] { g.ilerlet(); }), "State: teslimden sonra ilerlemez");
+
+        kontrol(hataVerir([&] { g.iptalEt(); }), "State: teslim edilen iptal edilemez");
+
+    auto k = ornek();
+    TakipEkrani komutEkrani;
+    k.aboneOl(komutEkrani);
+    KomutGecmisi gecmis;
+    kontrol(hataVerir([&] { gecmis.geriAl(); }), "Command: bos gecmis geri alinamaz");
+
+    gecmis.calistir(std::make_unique<IlerletKomutu>(k));
+    kontrol(k.durumAdi() == Yolda().ad(), "Command: ilerletme calisir");
+
+    gecmis.calistir(std::make_unique<IptalKomutu>(k));
+    kontrol(k.durumAdi() == IptalEdildi().ad(), "Command: iptal calisir");
+    kontrol(hataVerir([&] { gecmis.calistir(std::make_unique<IlerletKomutu>(k)); }),
+            "State: iptal edilen ilerlemez");
+
+    gecmis.geriAl();
+    kontrol(k.durumAdi() == Yolda().ad(), "Command: iptal geri alinir");
+    gecmis.geriAl();
+    kontrol(k.durumAdi() == Hazirlandi().ad(), "Command: ilerletme geri alinir");
+    kontrol(komutEkrani.sonDurum.at(1001) == Hazirlandi().ad(), "Observer: geri alma bildirilir");
 
     return basarisiz == 0 ? 0 : 1;
 }
