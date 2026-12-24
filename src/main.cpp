@@ -1,4 +1,5 @@
 #include "gonderi.hpp"
+#include "komut.hpp"
 #include "teslimat.hpp"
 #include <iostream>
 #include <map>
@@ -47,10 +48,12 @@ int main() {
     TakipEkrani ekran;
     BildirimKaydi kayit;
     std::map<int, Gonderi> gonderiler;
+    KomutGecmisi komutlar;
     int siradaki = 1001;
     while (true) {
         try {
-            int secim = sayi("\n1 Gönderi oluştur | 2 Takip | 3 Durumu ilerlet | 0 Çıkış\nSeçim:", 0, 3);
+            int secim = sayi("\n1 Gönderi oluştur | 2 Takip | 3 Durumu ilerlet | 4 İptal et | "
+                             "5 Son işlemi geri al | 0 Çıkış\nSeçim:", 0, 5);
             if (secim == 0) return 0;
             if (secim == 1) {
                 auto gonderi = yeniGonderi(siradaki);
@@ -60,11 +63,17 @@ int main() {
                 gonderiler.emplace(siradaki++, std::move(gonderi));
                 continue;
             }
+            if (secim == 5) {
+                komutlar.geriAl();
+                std::cout << "Son işlem geri alındı.\n";
+                continue;
+            }
             int no = sayi("Takip numarası:", 1, 2147483647);
             auto it = gonderiler.find(no);
             if (it == gonderiler.end()) throw std::invalid_argument("Gönderi bulunamadı.");
             auto& gonderi = it->second;
-            if (secim == 3) gonderi.ilerlet();
+            if (secim == 3) komutlar.calistir(std::make_unique<IlerletKomutu>(gonderi));
+            if (secim == 4) komutlar.calistir(std::make_unique<IptalKomutu>(gonderi));
             const auto& b = gonderi.bilgiler();
             std::cout << b.gonderici << " -> " << b.alici << " | " << b.adres << "\n"
                       << b.icerik << " | " << b.kg << " kg | " << gonderi.toplam() << " TL\n"
