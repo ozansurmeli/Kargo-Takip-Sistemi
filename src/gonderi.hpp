@@ -42,9 +42,18 @@ public:
                 [&](const std::reference_wrapper<Gozlemci>& k) { return &k.get() == &hedef; }),
             gozlemciler.end());
     }
-    void ilerlet() {
-        durum = durum->sonraki();
+            // Durumu değiştiren metotlar, geri alma için önceki durumu döndürür.
+    std::unique_ptr<Durum> ilerlet() { return durumDegistir(durum->sonraki()); }
+    std::unique_ptr<Durum> iptalEt() { return durumDegistir(durum->iptal()); }
+    void durumuGeriYukle(std::unique_ptr<Durum> onceki) {
+        if (!onceki) throw std::invalid_argument("Geri yüklenecek durum yok.");
+        durumDegistir(std::move(onceki));
+    }
+private:
+    std::unique_ptr<Durum> durumDegistir(std::unique_ptr<Durum> yeni) {
+        std::swap(durum, yeni);
         for (Gozlemci& hedef : gozlemciler) hedef.guncelle(numara, durum->ad());
+        return yeni;
     }
 };
 
